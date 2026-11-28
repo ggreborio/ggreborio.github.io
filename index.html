@@ -88,7 +88,8 @@
     .project p { color: var(--muted); max-width: 40rem; }
     .project .tags { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
     .project .tags li { color: var(--mint); font-size: 0.9rem; }
-    .project a.link { display: inline-block; margin-top: 1rem; color: var(--coral); font-weight: 500; }
+    .project .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem; }
+    .project a.link { color: var(--coral); font-weight: 500; }
     .project a.link:hover { text-decoration: none; }
 
     /* ---------- Footer ---------- */
@@ -119,8 +120,8 @@
     <main>
       <section class="about" id="about">
         <h2>About</h2>
-        <p>I'm a master's student in health data science, focused on <strong>health disparities research</strong>: who gets better or worse health outcomes, and why.</p>
-        <p>My BA in psychology, with minors in computer science and health studies, means I look at problems from both sides: how people think and behave, and how to build the tools that measure it.</p>
+        <p>I'm a master's student in health data science at UCSF. I use data to study health behavior and outcomes, with interests in <strong>hospital outcomes, data privacy, and social health disparities</strong>.</p>
+        <p>My BA in psychology, with minors in computer science and health studies, means I look at problems from both sides: how people think and behave, and how to build the tools that measure it. Before grad school, I worked as a registered behavior technician, collecting and graphing behavioral data for clients and school teams.</p>
       </section>
 
       <section id="skills">
@@ -128,31 +129,44 @@
         <!-- Edit these lists to match what you actually know. Add or remove <li> lines freely. -->
         <div class="skills-grid">
           <div>
-            <h3>Data and code</h3>
+            <h3>Programming</h3>
             <ul class="chips">
-              <li>Python</li>
-              <li>R</li>
+              <li>R, R Markdown, and Quarto</li>
+              <li>Python (pandas, Jupyter)</li>
               <li>SQL</li>
-              <li>Git and GitHub</li>
-              <li>HTML and CSS</li>
+              <li>Java</li>
+              <li>C</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul class="chips">
+              <li>REDCap</li>
+              <li>STATA</li>
+              <li>Microsoft Access</li>
+              <li>GitHub</li>
+              <li>Excel</li>
+              <li>Orange</li>
+              <li>Google Cloud</li>
             </ul>
           </div>
           <div>
             <h3>Analysis</h3>
             <ul class="chips">
-              <li>Statistical modeling</li>
-              <li>Data visualization</li>
+              <li>Biostatistics</li>
+              <li>Logistic regression</li>
               <li>Data cleaning</li>
-              <li>Research design</li>
+              <li>Data visualization</li>
+              <li>Statistical and ML modeling</li>
+              <li>Longitudinal data</li>
             </ul>
           </div>
           <div>
             <h3>Health and people</h3>
             <ul class="chips">
-              <li>Health equity</li>
-              <li>Public health data</li>
-              <li>Psychology research methods</li>
-              <li>Science communication</li>
+              <li>Behavioral data collection</li>
+              <li>Research operations</li>
+              <li>Cross-team collaboration</li>
             </ul>
           </div>
         </div>
@@ -163,40 +177,92 @@
         <!-- Copy one whole <article> block for each new project. Replace the placeholder text. -->
         <div class="projects">
           <article class="project">
-            <h3>Project name</h3>
-            <p>One or two sentences: what question did you ask, what data did you use, and what did you find? Lead with the result if you can.</p>
-            <ul class="tags">
-              <li>Python</li>
-              <li>Health disparities</li>
-            </ul>
-            <a class="link" href="https://github.com/yourusername/your-repo">View on GitHub</a>
-          </article>
-
-          <article class="project">
-            <h3>Project name</h3>
-            <p>Another project. Class projects, research assistant work, and personal analyses all count.</p>
+            <h3>ED triage and ICU admission</h3>
+            <p>Built a REDCap data collection system, then analyzed the 2022 National Hospital Ambulatory Medical Care Survey (over 16,000 emergency department visits) in R and Quarto. Logistic regression showed ICU admission rising with triage urgency, and older age linked to higher odds after adjusting for triage. Results are unweighted, and the report documents that and other limitations.</p>
             <ul class="tags">
               <li>R</li>
-              <li>Data visualization</li>
+              <li>Quarto</li>
+              <li>REDCap</li>
+              <li>Logistic regression</li>
             </ul>
-            <a class="link" href="https://github.com/yourusername/your-repo">View on GitHub</a>
+            <div class="links">
+              <a class="link" href="https://github.com/ggreborio/ggreborio/tree/main/NHAMCS%20Project">Project folder</a>
+              <a class="link" href="https://github.com/ggreborio/ggreborio/blob/main/NHAMCS%20Project/nhamcs_analysis.pdf">Full analysis (PDF)</a>
+            </div>
           </article>
 
           <article class="project">
-            <h3>Project name</h3>
-            <p>A third project. If you don't have one yet, delete this block and add it later.</p>
+            <h3>Behavior data analysis in a public school setting (in progress)</h3>
+            <p>I tracked daily behavior data as a registered behavior technician, and the graphs helped support a request for a more specialized placement. To recreate that work without real student information, I analyze a synthetic dataset for a fictional student: 50 school days of behavior data plus progress on three IEP-style goals against an 80% mastery threshold.</p>
             <ul class="tags">
-              <li>SQL</li>
-              <li>Public health</li>
+              <li>Python</li>
+              <li>pandas</li>
+              <li>matplotlib</li>
+              <li>seaborn</li>
             </ul>
-            <a class="link" href="https://github.com/yourusername/your-repo">View on GitHub</a>
+            <div class="links">
+              <a class="link" href="https://github.com/ggreborio/ggreborio/tree/main/behavior-data-portfolio">View in progress</a>
+              <a class="link" href="https://github.com/ggreborio/ggreborio/blob/main/behavior-data-portfolio/behvaior-data.ipynb">Notebook</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>Economic and environmental visualization</h3>
+            <p>A team project analyzing economic inequality and environmental health across more than 180 countries using World Bank data. I led the climate change analysis. Lower-income countries often showed higher and more variable greenhouse gas emissions.</p>
+            <ul class="tags">
+              <li>R</li>
+              <li>R Markdown</li>
+              <li>Data wrangling</li>
+              <li>Visualization</li>
+            </ul>
+            <div class="links">
+              <a class="link" href="https://github.com/ggreborio/ggreborio/blob/main/econ-environment-project/BSDS%20Final%20Team%20Report.pdf">Final report (PDF)</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>Hash map from scratch</h3>
+            <p>A semester-long systems programming project in C. I built a hash map with linked-list collision handling, SHA-256 indexing, and dynamic resizing, with manual memory management, all developed and debugged in the terminal with GCC.</p>
+            <ul class="tags">
+              <li>C</li>
+              <li>GCC</li>
+              <li>Data structures</li>
+            </ul>
+            <div class="links">
+              <a class="link" href="https://github.com/ggreborio/ggreborio/tree/main/systems-programming/hashmap">View code</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>File system simulator</h3>
+            <p>A command-line file system in Java that models directories as a tree in memory. It supports creating, navigating, and searching files and directories, and calculates total sizes with recursion.</p>
+            <ul class="tags">
+              <li>Java</li>
+              <li>Object-oriented design</li>
+              <li>Recursion</li>
+            </ul>
+            <div class="links">
+              <a class="link" href="https://github.com/ggreborio/ggreborio/tree/main/systems-programming/file-system">View code</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>Circadian rhythms and metabolic health</h3>
+            <p>A biological psychology research paper reviewing how disrupted sleep-wake cycles affect weight regulation, and how that connects to obesity and type 2 diabetes.</p>
+            <ul class="tags">
+              <li>Literature review</li>
+              <li>Science writing</li>
+            </ul>
+            <div class="links">
+              <a class="link" href="https://github.com/ggreborio/ggreborio/blob/main/biological-psychology-paper/Biology%20Final%20Paper.pdf">Read the paper (PDF)</a>
+            </div>
           </article>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>Find me on <a href="https://github.com/yourusername">GitHub</a> or <a href="https://www.linkedin.com/in/yourprofile">LinkedIn</a>.</p>
+      <p>Find me on <a href="https://github.com/ggreborio">GitHub</a> or <a href="https://www.linkedin.com/in/georgettegreborio/">LinkedIn</a>.</p>
     </footer>
   </div>
 </body>
