@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Georgette Greborio | Health Data Science</title>
+  <meta name="description" content="Portfolio of Georgette Greborio, master's student in health data science focused on health disparities research.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Colors: change these and the whole site updates ---------- */
+    :root {
+      --bg: #14122b;        /* deep plum-navy page background */
+      --surface: #1f1b3d;   /* cards and chips */
+      --line: #342f5e;      /* borders */
+      --text: #edeafb;
+      --muted: #a9a3cc;
+      --coral: #ff7a90;     /* main accent */
+      --mint: #7be0d0;      /* second accent */
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+    h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; }
+
+    /* ---------- Nav ---------- */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
+    nav .logo { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; text-decoration: none; }
+    nav ul { display: flex; gap: 1.5rem; list-style: none; padding: 0; }
+    nav ul a { text-decoration: none; color: var(--muted); }
+    nav ul a:hover { color: var(--coral); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 5rem 0 3rem; }
+    .hero h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); font-weight: 800; letter-spacing: -0.03em; }
+    .hero p { font-size: 1.25rem; color: var(--muted); max-width: 34rem; margin-top: 1.25rem; }
+    .hero p strong { color: var(--text); font-weight: 500; }
+
+    /* the one animated moment: a heartbeat line that draws itself on load */
+    .pulse { margin-top: 2.5rem; width: 100%; height: 70px; display: block; }
+    .pulse path {
+      fill: none; stroke: var(--coral); stroke-width: 3;
+      stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1400; stroke-dashoffset: 1400;
+      animation: draw 2.4s ease-out forwards;
+    }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse path { animation: none; stroke-dashoffset: 0; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: 4rem 0; }
+    h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .about p { max-width: 40rem; color: var(--muted); }
+    .about p + p { margin-top: 1rem; }
+    .about strong { color: var(--text); font-weight: 500; }
+
+    /* ---------- Skills ---------- */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+    .skills-grid h3 { font-size: 1.15rem; color: var(--mint); margin-bottom: 0.75rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+    .chips li {
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.95rem;
+    }
+
+    /* ---------- Projects ---------- */
+    .projects { display: grid; gap: 1.25rem; }
+    .project {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 1.5rem;
+    }
+    .project h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .project p { color: var(--muted); max-width: 40rem; }
+    .project .tags { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+    .project .tags li { color: var(--mint); font-size: 0.9rem; }
+    .project a.link { display: inline-block; margin-top: 1rem; color: var(--coral); font-weight: 500; }
+    .project a.link:hover { text-decoration: none; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; color: var(--muted); }
+    footer a { color: var(--coral); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">Georgette Greborio</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero" id="top">
+      <h1>Georgette<br>Greborio</h1>
+      <p>Master's student in <strong>health data science</strong>, using data to find and explain <strong>health disparities</strong>.</p>
+      <!-- heartbeat line -->
+      <svg class="pulse" viewBox="0 0 900 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40 H260 L285 40 L305 12 L330 62 L350 28 L365 40 H900"/>
+      </svg>
+    </header>
+
+    <main>
+      <section class="about" id="about">
+        <h2>About</h2>
+        <p>I'm a master's student in health data science, focused on <strong>health disparities research</strong>: who gets better or worse health outcomes, and why.</p>
+        <p>My BA in psychology, with minors in computer science and health studies, means I look at problems from both sides: how people think and behave, and how to build the tools that measure it.</p>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <!-- Edit these lists to match what you actually know. Add or remove <li> lines freely. -->
+        <div class="skills-grid">
+          <div>
+            <h3>Data and code</h3>
+            <ul class="chips">
+              <li>Python</li>
+              <li>R</li>
+              <li>SQL</li>
+              <li>Git and GitHub</li>
+              <li>HTML and CSS</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Analysis</h3>
+            <ul class="chips">
+              <li>Statistical modeling</li>
+              <li>Data visualization</li>
+              <li>Data cleaning</li>
+              <li>Research design</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Health and people</h3>
+            <ul class="chips">
+              <li>Health equity</li>
+              <li>Public health data</li>
+              <li>Psychology research methods</li>
+              <li>Science communication</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <!-- Copy one whole <article> block for each new project. Replace the placeholder text. -->
+        <div class="projects">
+          <article class="project">
+            <h3>Project name</h3>
+            <p>One or two sentences: what question did you ask, what data did you use, and what did you find? Lead with the result if you can.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Health disparities</li>
+            </ul>
+            <a class="link" href="https://github.com/yourusername/your-repo">View on GitHub</a>
+          </article>
+
+          <article class="project">
+            <h3>Project name</h3>
+            <p>Another project. Class projects, research assistant work, and personal analyses all count.</p>
+            <ul class="tags">
+              <li>R</li>
+              <li>Data visualization</li>
+            </ul>
+            <a class="link" href="https://github.com/yourusername/your-repo">View on GitHub</a>
+          </article>
+
+          <article class="project">
+            <h3>Project name</h3>
+            <p>A third project. If you don't have one yet, delete this block and add it later.</p>
+            <ul class="tags">
+              <li>SQL</li>
+              <li>Public health</li>
+            </ul>
+            <a class="link" href="https://github.com/yourusername/your-repo">View on GitHub</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Find me on <a href="https://github.com/yourusername">GitHub</a> or <a href="https://www.linkedin.com/in/yourprofile">LinkedIn</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
